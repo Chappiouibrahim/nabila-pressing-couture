@@ -1,0 +1,1256 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NABILA PRESSING ET COUTURE - Excellence en Couture & Blanchisserie</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Montserrat', 'Segoe UI', sans-serif;
+        }
+
+        :root {
+            --primary-dark: #0a0a0a;
+            --secondary-dark: #121212;
+            --accent-gold: #D4AF37;
+            --accent-gold-light: #f5d76e;
+            --text-light: #e0e0e0;
+            --text-muted: #a0a0a0;
+            --card-dark: #1a1a1a;
+            --border-dark: #333;
+            --shadow-dark: 0 10px 30px rgba(0, 0, 0, 0.3);
+            --transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.1);
+        }
+
+        body {
+            background-color: var(--primary-dark);
+            color: var(--text-light);
+            overflow-x: hidden;
+            line-height: 1.7;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--secondary-dark);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--accent-gold);
+            border-radius: 5px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--accent-gold-light);
+        }
+
+        /* Header & Navigation - Version Hamburger */
+        header {
+            background-color: rgba(10, 10, 10, 0.95);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            padding: 1.2rem 5%;
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+            box-shadow: var(--shadow-dark);
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            z-index: 1001;
+        }
+
+        .logo-icon {
+            color: var(--accent-gold);
+            font-size: 2.2rem;
+            filter: drop-shadow(0 0 5px rgba(212, 175, 55, 0.5));
+            animation: pulse-gold 3s infinite alternate;
+        }
+
+        @keyframes pulse-gold {
+            0% { filter: drop-shadow(0 0 5px rgba(212, 175, 55, 0.5)); }
+            100% { filter: drop-shadow(0 0 10px rgba(212, 175, 55, 0.8)); }
+        }
+
+        .logo-text h1 {
+            font-size: 1.6rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            background: linear-gradient(90deg, var(--accent-gold), var(--accent-gold-light));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .logo-text .tagline {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            font-style: italic;
+            letter-spacing: 0.5px;
+        }
+
+        /* Hamburger Menu */
+        .hamburger-menu {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            width: 30px;
+            height: 24px;
+            cursor: pointer;
+            z-index: 1001;
+            transition: var(--transition);
+        }
+
+        .hamburger-menu span {
+            display: block;
+            height: 3px;
+            width: 100%;
+            background-color: var(--accent-gold);
+            border-radius: 2px;
+            transition: var(--transition);
+            transform-origin: left center;
+        }
+
+        .hamburger-menu.active span:nth-child(1) {
+            transform: rotate(45deg) translate(1px, -1px);
+            width: 110%;
+        }
+
+        .hamburger-menu.active span:nth-child(2) {
+            opacity: 0;
+            transform: translateX(-10px);
+        }
+
+        .hamburger-menu.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(1px, 1px);
+            width: 110%;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            right: -100%;
+            width: 320px;
+            height: 100vh;
+            background-color: rgba(18, 18, 18, 0.98);
+            backdrop-filter: blur(15px);
+            padding: 100px 40px;
+            z-index: 999;
+            transition: var(--transition);
+            box-shadow: -5px 0 30px rgba(0, 0, 0, 0.5);
+            border-left: 1px solid rgba(212, 175, 55, 0.1);
+        }
+
+        nav.active {
+            right: 0;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-size: 1.3rem;
+            font-weight: 500;
+            display: block;
+            padding: 10px 0;
+            position: relative;
+            transition: var(--transition);
+            letter-spacing: 1px;
+        }
+
+        nav a::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--accent-gold), transparent);
+            transition: var(--transition);
+        }
+
+        nav a:hover {
+            color: var(--accent-gold);
+            transform: translateX(10px);
+        }
+
+        nav a:hover::before {
+            width: 100%;
+        }
+
+        /* Hero Section avec VOTRE image hero.jpg */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 0 5%;
+            margin-top: 80px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                url('images/hero.jpg') center/cover no-repeat,
+                radial-gradient(circle at 20% 30%, rgba(10, 10, 10, 0.7) 0%, transparent 40%),
+                radial-gradient(circle at 80% 70%, rgba(10, 10, 10, 0.7) 0%, transparent 40%);
+            z-index: -1;
+            filter: brightness(0.7);
+        }
+
+        .hero-content {
+            max-width: 700px;
+            z-index: 2;
+        }
+
+        .hero h2 {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+            font-weight: 800;
+            text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.8);
+        }
+
+        .hero-highlight {
+            color: var(--accent-gold);
+            position: relative;
+            display: inline-block;
+        }
+
+        .hero-highlight::after {
+            content: '';
+            position: absolute;
+            bottom: 5px;
+            left: 0;
+            width: 100%;
+            height: 8px;
+            background-color: rgba(212, 175, 55, 0.3);
+            z-index: -1;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--text-light);
+            margin-bottom: 2.5rem;
+            max-width: 600px;
+            text-shadow: 1px 1px 5px rgba(0, 0, 0, 0.7);
+        }
+
+        .cta-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: linear-gradient(135deg, var(--accent-gold), #b8941f);
+            color: var(--primary-dark);
+            padding: 15px 35px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.1rem;
+            transition: var(--transition);
+            box-shadow: 0 5px 20px rgba(212, 175, 55, 0.3);
+            border: none;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: 0.5s;
+        }
+
+        .cta-button:hover::before {
+            left: 100%;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(212, 175, 55, 0.5);
+        }
+
+        /* Images flottantes - Utilise VOS images */
+        .floating-images {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .floating-img {
+            position: absolute;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--shadow-dark);
+            border: 2px solid rgba(212, 175, 55, 0.3);
+            opacity: 0.9;
+            transition: var(--transition);
+        }
+
+        .floating-img:hover {
+            opacity: 1;
+            transform: scale(1.05);
+        }
+
+        .img1 {
+            width: 250px;
+            height: 180px;
+            top: 15%;
+            right: 10%;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .img2 {
+            width: 220px;
+            height: 160px;
+            bottom: 20%;
+            right: 15%;
+            animation: float 7s ease-in-out infinite 1s;
+        }
+
+        .img3 {
+            width: 200px;
+            height: 150px;
+            top: 40%;
+            right: 25%;
+            animation: float 8s ease-in-out infinite 0.5s;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(2deg); }
+        }
+
+        /* Sections générales */
+        .section-title {
+            text-align: center;
+            margin-bottom: 4rem;
+            position: relative;
+        }
+
+        .section-title h2 {
+            font-size: 2.8rem;
+            display: inline-block;
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        .section-title h2::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(90deg, transparent, var(--accent-gold), transparent);
+            border-radius: 2px;
+        }
+
+        .services, .laundry, .gallery, .contact {
+            padding: 6rem 5%;
+            position: relative;
+        }
+
+        /* Services */
+        .services-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .service-card {
+            background-color: var(--card-dark);
+            border-radius: 15px;
+            padding: 2.5rem 2rem;
+            transition: var(--transition);
+            border: 1px solid rgba(212, 175, 55, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 5px;
+            height: 100%;
+            background: linear-gradient(to bottom, var(--accent-gold), transparent);
+            transition: var(--transition);
+        }
+
+        .service-card:hover::before {
+            width: 100%;
+            opacity: 0.05;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            border-color: rgba(212, 175, 55, 0.3);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+        }
+
+        .service-icon {
+            font-size: 3rem;
+            color: var(--accent-gold);
+            margin-bottom: 1.5rem;
+            display: inline-block;
+            transition: var(--transition);
+        }
+
+        .service-card:hover .service-icon {
+            transform: scale(1.2) rotate(5deg);
+        }
+
+        .service-card h3 {
+            font-size: 1.6rem;
+            margin-bottom: 1rem;
+            color: var(--text-light);
+        }
+
+        /* Galerie d'images - Utilise VOS 4 images */
+        .gallery {
+            background-color: var(--secondary-dark);
+        }
+
+        .gallery-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-top: 3rem;
+        }
+
+        .gallery-item {
+            border-radius: 10px;
+            overflow: hidden;
+            position: relative;
+            height: 250px;
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .gallery-item::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to top, rgba(0,0,0,0.7), transparent);
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .gallery-item:hover::after {
+            opacity: 1;
+        }
+
+        .gallery-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            padding: 1.5rem;
+            color: white;
+            z-index: 2;
+            transform: translateY(100%);
+            transition: var(--transition);
+        }
+
+        .gallery-item:hover .gallery-caption {
+            transform: translateY(0);
+        }
+
+        /* Section Blanchisserie */
+        .laundry-header {
+            text-align: center;
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.1), rgba(18, 18, 18, 0.7));
+            padding: 2.5rem;
+            border-radius: 15px;
+            margin-bottom: 4rem;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .laundry-header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.05) 0%, transparent 70%);
+            z-index: -1;
+        }
+
+        .laundry-header h3 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--accent-gold);
+        }
+
+        .laundry-tags {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-top: 1.5rem;
+        }
+
+        .tag {
+            background-color: rgba(212, 175, 55, 0.1);
+            color: var(--accent-gold);
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-weight: 600;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            transition: var(--transition);
+        }
+
+        .tag:hover {
+            background-color: rgba(212, 175, 55, 0.2);
+            transform: translateY(-3px);
+        }
+
+        /* Section Contact */
+        .contact-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 3rem;
+        }
+
+        .contact-info {
+            background-color: var(--card-dark);
+            padding: 2.5rem;
+            border-radius: 15px;
+            border: 1px solid rgba(212, 175, 55, 0.1);
+        }
+
+        .contact-info h3 {
+            font-size: 1.8rem;
+            margin-bottom: 2rem;
+            color: var(--accent-gold);
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .contact-info h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 60px;
+            height: 3px;
+            background-color: var(--accent-gold);
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 1.2rem;
+            margin-bottom: 1.8rem;
+        }
+
+        .contact-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background-color: rgba(212, 175, 55, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            color: var(--accent-gold);
+            transition: var(--transition);
+        }
+
+        .contact-item:hover .contact-icon {
+            background-color: rgba(212, 175, 55, 0.2);
+            transform: rotate(10deg) scale(1.1);
+        }
+
+        /* Formulaire amélioré */
+        .contact-form {
+            background-color: var(--card-dark);
+            padding: 2.5rem;
+            border-radius: 15px;
+            border: 1px solid rgba(212, 175, 55, 0.1);
+        }
+
+        .form-group {
+            margin-bottom: 1.8rem;
+            position: relative;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: var(--text-muted);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 15px;
+            background-color: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            color: var(--text-light);
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--accent-gold);
+            box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.1);
+        }
+
+        .submit-btn {
+            background: linear-gradient(135deg, var(--accent-gold), #b8941f);
+            color: var(--primary-dark);
+            border: none;
+            padding: 16px 30px;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition);
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(212, 175, 55, 0.3);
+        }
+
+        /* Message de confirmation */
+        .confirmation-message {
+            display: none;
+            background-color: rgba(212, 175, 55, 0.1);
+            border: 1px solid var(--accent-gold);
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-top: 1.5rem;
+            text-align: center;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .confirmation-message i {
+            color: var(--accent-gold);
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Banner Horaires */
+        .hours-banner {
+            background: linear-gradient(90deg, var(--primary-dark), rgba(212, 175, 55, 0.1), var(--primary-dark));
+            text-align: center;
+            padding: 1.8rem;
+            font-size: 1.4rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            border-top: 1px solid rgba(212, 175, 55, 0.2);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hours-banner i {
+            color: var(--accent-gold);
+            margin-right: 10px;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--secondary-dark);
+            text-align: center;
+            padding: 3rem 5%;
+            border-top: 1px solid rgba(212, 175, 55, 0.1);
+        }
+
+        .footer-logo {
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .footer-logo span {
+            color: var(--accent-gold);
+        }
+
+        .footer-tagline {
+            font-style: italic;
+            color: var(--text-muted);
+            margin-bottom: 2rem;
+            font-size: 1.1rem;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .social-link {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.05);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-light);
+            font-size: 1.2rem;
+            transition: var(--transition);
+            text-decoration: none;
+        }
+
+        .social-link:hover {
+            background-color: var(--accent-gold);
+            color: var(--primary-dark);
+            transform: translateY(-5px);
+        }
+
+        .copyright {
+            margin-top: 2rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .hero h2 {
+                font-size: 2.8rem;
+            }
+            
+            .floating-img {
+                display: none;
+            }
+            
+            .img1, .img2, .img3 {
+                display: none;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero h2 {
+                font-size: 2.2rem;
+            }
+            
+            .section-title h2 {
+                font-size: 2.2rem;
+            }
+            
+            .laundry-header h3 {
+                font-size: 2rem;
+            }
+            
+            .services, .laundry, .gallery, .contact {
+                padding: 4rem 5%;
+            }
+            
+            .gallery-container {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero {
+                min-height: 90vh;
+            }
+            
+            .hero h2 {
+                font-size: 1.8rem;
+            }
+            
+            .section-title h2 {
+                font-size: 1.8rem;
+            }
+            
+            .contact-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .laundry-tags {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            nav {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header avec Menu Hamburger -->
+    <header>
+        <div class="header-container">
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-vest"></i>
+                </div>
+                <div class="logo-text">
+                    <h1>NABILA PRESSING & COUTURE</h1>
+                    <div class="tagline">L'excellence qui préserve les cultures</div>
+                </div>
+            </div>
+            
+            <div class="hamburger-menu" id="hamburgerMenu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            
+            <nav id="mainNav">
+                <ul>
+                    <li><a href="#accueil">Accueil</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#galerie">Galerie</a></li>
+                    <li><a href="#blanchisserie">Blanchisserie</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section avec VOTRE image hero.jpg en fond -->
+    <section class="hero" id="accueil">
+        <div class="hero-bg"></div>
+        
+        <div class="floating-images">
+            <div class="floating-img img1">
+                <img src="images/pressing.jpg" alt="Pressing professionnel">
+            </div>
+            <div class="floating-img img2">
+                <img src="images/couture.jpg" alt="Atelier de couture">
+            </div>
+            <div class="floating-img img3">
+                <img src="images/pro.jpg" alt="Tenues professionnelles">
+            </div>
+        </div>
+        
+        <div class="hero-content animate__animated animate__fadeIn">
+            <h2>Excellence en <span class="hero-highlight">Couture</span> et <span class="hero-highlight">Blanchisserie</span></h2>
+            <p>Depuis des années, nous préservons l'art de la couture tout en offrant des services de pressing de qualité supérieure. Notre engagement : votre satisfaction à travers un travail précis, rapide et professionnel.</p>
+            <a href="#contact" class="cta-button">
+                <i class="fas fa-calendar-check"></i> Prendre rendez-vous
+            </a>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services" id="services">
+        <div class="section-title">
+            <h2>Nos Services de Couture</h2>
+        </div>
+        
+        <div class="services-container">
+            <div class="service-card">
+                <div class="service-icon">
+                    <i class="fas fa-user-tie"></i>
+                </div>
+                <h3>Couture Homme</h3>
+                <p>Création sur mesure, ajustements et retouches pour une tenue parfaite. Des costumes aux pantalons, nous sublimons votre silhouette.</p>
+            </div>
+            
+            <div class="service-card">
+                <div class="service-icon">
+                    <i class="fas fa-briefcase"></i>
+                </div>
+                <h3>Tenues Professionnelles</h3>
+                <p>Confection d'uniformes adaptés à votre secteur d'activité. Respect des normes et des exigences spécifiques à chaque profession.</p>
+            </div>
+            
+            <div class="service-card">
+                <div class="service-icon">
+                    <i class="fas fa-shirt"></i>
+                </div>
+                <h3>Chemises</h3>
+                <p>Réalisation, ajustement et personnalisation de chemises. Choix de tissus, coupes et détails pour un style unique.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Galerie d'images - Utilise VOS 4 images -->
+    <section class="gallery" id="galerie">
+        <div class="section-title">
+            <h2>Notre Univers</h2>
+        </div>
+        
+        <div class="gallery-container">
+            <div class="gallery-item">
+                <img src="images/pressing.jpg" alt="Service de Pressing">
+                <div class="gallery-caption">
+                    <h4>Pressing Professionnel</h4>
+                    <p>Équipements modernes pour un résultat impeccable</p>
+                </div>
+            </div>
+            
+            <div class="gallery-item">
+                <img src="images/couture.jpg" alt="Atelier de Couture">
+                <div class="gallery-caption">
+                    <h4>Atelier de Couture</h4>
+                    <p>Espace dédié à la création et aux retouches</p>
+                </div>
+            </div>
+            
+            <div class="gallery-item">
+                <img src="images/pro.jpg" alt="Tenues Professionnelles">
+                <div class="gallery-caption">
+                    <h4>Tenues Professionnelles</h4>
+                    <p>Confection d'uniformes adaptés à chaque métier</p>
+                </div>
+            </div>
+            
+            <div class="gallery-item">
+                <!-- Pour la 4ème image, on réutilise pressing.jpg ou on laisse une image neutre -->
+                <img src="images/pressing.jpg" alt="Service Complet">
+                <div class="gallery-caption">
+                    <h4>Service Complet</h4>
+                    <p>De la couture au pressing, un service intégré</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Blanchisserie -->
+    <section class="laundry" id="blanchisserie">
+        <div class="laundry-header">
+            <h3>SERVICE DE BLANCHISSERIE PREMIUM</h3>
+            <p>FRAIS | PROPRE | RAPIDE | ÉCOLOGIQUE</p>
+            <div class="laundry-tags">
+                <div class="tag">LAVAGE ÉCOLOGIQUE</div>
+                <div class="tag">NETTOYAGE À SEC</div>
+                <div class="tag">LIVRAISON GRATUITE</div>
+            </div>
+        </div>
+        
+        <div class="section-title">
+            <h2>Services de Blanchisserie</h2>
+        </div>
+        
+        <div class="services-container">
+            <div class="service-card">
+                <div class="service-icon">
+                    <i class="fas fa-soap"></i>
+                </div>
+                <h3>Lavage, séchage & pliage</h3>
+                <p>Processus complet utilisant des produits écologiques pour préserver vos textiles et l'environnement.</p>
+            </div>
+            
+            <div class="service-card">
+                <div class="service-icon">
+                    <i class="fas fa-wind"></i>
+                </div>
+                <h3>Nettoyage à sec</h3>
+                <p>Traitement spécialisé pour les tissus délicats et les vêtements nécessitant un entretien particulier.</p>
+            </div>
+            
+            <div class="service-card">
+                <div class="service-icon">
+                    <i class="fas fa-tshirt"></i>
+                </div>
+                <h3>Articles textiles</h3>
+                <p>Nettoyage de tous types de vêtements, linge de maison, rideaux et autres textiles.</p>
+            </div>
+            
+            <div class="service-card">
+                <div class="service-icon">
+                    <i class="fas fa-truck"></i>
+                </div>
+                <h3>Collecte & livraison</h3>
+                <p>Service pratique de collecte et de livraison à domicile pour vous faciliter la vie.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Banner Horaires -->
+    <div class="hours-banner">
+        <i class="far fa-clock"></i> Ouvert 24h/24 – 7j/7 | Service de livraison disponible
+    </div>
+
+    <!-- Section Contact -->
+    <section class="contact" id="contact">
+        <div class="section-title">
+            <h2>Contactez-Nous</h2>
+        </div>
+        
+        <div class="contact-container">
+            <div class="contact-info">
+                <h3>Informations de contact</h3>
+                
+                <div class="contact-item">
+                    <div class="contact-icon">
+                        <i class="fas fa-phone"></i>
+                    </div>
+                    <div>
+                        <h4>Téléphones</h4>
+                        <p>96131710 | 96177770 | 9826905</p>
+                    </div>
+                </div>
+                
+                <div class="contact-item">
+                    <div class="contact-icon">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                    <div>
+                        <h4>Adresse</h4>
+                        <p>Route commissariat ADS</p>
+                    </div>
+                </div>
+                
+                <div class="contact-item">
+                    <div class="contact-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <div>
+                        <h4>Horaires d'ouverture</h4>
+                        <p>24 heures sur 24, 7 jours sur 7</p>
+                    </div>
+                </div>
+                
+                <div class="contact-item">
+                    <div class="contact-icon">
+                        <i class="fas fa-concierge-bell"></i>
+                    </div>
+                    <div>
+                        <h4>Service express</h4>
+                        <p>Retrait en 2 heures disponible</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="contact-form">
+                <h3>Demande de service</h3>
+                <p>Remplissez ce formulaire pour demander un service ou prendre rendez-vous pour la collecte.</p>
+                
+                <form id="serviceForm">
+                    <div class="form-group">
+                        <label class="form-label" for="name">Nom complet</label>
+                        <input type="text" id="name" class="form-control" required placeholder="Votre nom">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label" for="phone">Numéro de téléphone</label>
+                        <input type="tel" id="phone" class="form-control" required placeholder="Votre numéro">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label" for="service">Service demandé</label>
+                        <select id="service" class="form-control" required>
+                            <option value="">Sélectionnez un service</option>
+                            <option value="couture-homme">Couture homme</option>
+                            <option value="tenues-pro">Tenues professionnelles</option>
+                            <option value="chemises">Chemises</option>
+                            <option value="blanchisserie">Service de blanchisserie</option>
+                            <option value="nettoyage-sec">Nettoyage à sec</option>
+                            <option value="livraison">Collecte et livraison</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label" for="message">Message</label>
+                        <textarea id="message" class="form-control" rows="4" placeholder="Décrivez vos besoins spécifiques..."></textarea>
+                    </div>
+                    
+                    <button type="submit" class="submit-btn">
+                        <i class="fas fa-paper-plane"></i> Envoyer la demande
+                    </button>
+                </form>
+                
+                <div id="confirmationMessage" class="confirmation-message">
+                    <i class="fas fa-check-circle"></i>
+                    <h4>Demande envoyée avec succès!</h4>
+                    <p>Nous vous contacterons dans les plus brefs délais au numéro que vous avez fourni.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-logo">NABILA <span>PRESSING & COUTURE</span></div>
+        <div class="footer-tagline">L'excellence qui préserve les cultures</div>
+        
+        <div class="social-links">
+            <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+            <a href="#" class="social-link"><i class="fab fa-whatsapp"></i></a>
+            <a href="#" class="social-link"><i class="fas fa-phone"></i></a>
+        </div>
+        
+        <div class="copyright">
+            &copy; 2026 Site conçu par Ingénieur Chappiou . Tous droits réservés.<br>
+            Route commissariat ADS | Tél: 96131710 | 96177770 | 9826905
+        </div>
+    </footer>
+
+    <script>
+        // Menu Hamburger Animation
+        const hamburgerMenu = document.getElementById('hamburgerMenu');
+        const mainNav = document.getElementById('mainNav');
+        
+        hamburgerMenu.addEventListener('click', () => {
+            hamburgerMenu.classList.toggle('active');
+            mainNav.classList.toggle('active');
+        });
+        
+        // Fermer le menu en cliquant sur un lien
+        const navLinks = document.querySelectorAll('nav a');
+        navLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                hamburgerMenu.classList.remove('active');
+                mainNav.classList.remove('active');
+            });
+        });
+        
+        // Gestion du formulaire (sans envoi réel)
+        const serviceForm = document.getElementById('serviceForm');
+        const confirmationMessage = document.getElementById('confirmationMessage');
+        
+        serviceForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Récupération des valeurs
+            const name = document.getElementById('name').value;
+            const phone = document.getElementById('phone').value;
+            const service = document.getElementById('service').value;
+            const serviceText = document.getElementById('service').options[document.getElementById('service').selectedIndex].text;
+            
+            // Simulation d'envoi (pas d'envoi réel de SMS)
+            console.log(`Demande de service simulée:`);
+            console.log(`- Nom: ${name}`);
+            console.log(`- Téléphone: ${phone}`);
+            console.log(`- Service: ${serviceText}`);
+            console.log(`- Message: ${document.getElementById('message').value}`);
+            
+            // Animation de succès
+            serviceForm.style.display = 'none';
+            confirmationMessage.style.display = 'block';
+            
+            // Réinitialiser après 8 secondes
+            setTimeout(() => {
+                serviceForm.reset();
+                serviceForm.style.display = 'block';
+                confirmationMessage.style.display = 'none';
+            }, 8000);
+        });
+        
+        // Animation au défilement
+        const animateOnScroll = () => {
+            const elements = document.querySelectorAll('.service-card, .gallery-item, .contact-info, .contact-form');
+            
+            elements.forEach(element => {
+                const elementTop = element.getBoundingClientRect().top;
+                const windowHeight = window.innerHeight;
+                
+                if (elementTop < windowHeight - 100) {
+                    element.style.opacity = '1';
+                    element.style.transform = 'translateY(0)';
+                }
+            });
+        };
+        
+        // Initialisation des éléments animés
+        document.querySelectorAll('.service-card, .gallery-item, .contact-info, .contact-form').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'opacity 0.8s ease, transform 0.8s ease';
+        });
+        
+        // Écouteur de défilement
+        window.addEventListener('scroll', animateOnScroll);
+        window.addEventListener('load', animateOnScroll);
+        
+        // Smooth scrolling pour les ancres
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
